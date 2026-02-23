@@ -1,0 +1,16 @@
+<h1>Image #<%= @image.id %></h1>
+
+<% if @image.file.attached? %>
+  <p><strong>Original:</strong></p>
+  <%= image_tag @image.file, style: "max-width: 600px;" %>
+<% end %>
+
+<% if @image.thumbnail.attached? %>
+  <p><strong>Thumbnail (300×300 max):</strong></p>
+  <%= image_tag @image.thumbnail %>
+<% else %>
+  <p>Thumbnail is being generated in the background. Please refresh the page in a few seconds.</p>
+
+<% end %>
+
+<p><%= link_to "Back to list", images_path %></p>

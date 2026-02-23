@@ -1,0 +1,21 @@
+<h1>Images</h1>
+<p><%= link_to "Upload image", new_image_path %></p>
+<p>
+  <%= button_to "Generate missing thumbnails", process_missing_images_path, method: :post %> #
+</p>
+
+<ul>
+  <% @images.each do |image| %>
+    <li>
+      <%= link_to "Image ##{image.id}", image_path(image) %> 
+      <% if image.file.attached? %> #   
+        — original attached 
+      <% end %>
+      <% if image.thumbnail.attached? %>
+        — thumbnail ready
+      <% else %>
+        — processing…
+      <% end %>
+    </li>
+  <% end %>
+</ul>

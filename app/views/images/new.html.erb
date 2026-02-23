@@ -1,0 +1,12 @@
+<h1>Upload image</h1>
+
+<%= form_with model: @image, url: images_path, local: true, multipart: true do |f| %>
+  <div>
+    <%= f.file_field :file, accept: "image/*", required: true %>
+  </div>
+  <div>
+    <%= f.submit "Upload" %>
+  </div>
+<% end %>
+
+<p><%= link_to "Back to list", images_path %></p>
