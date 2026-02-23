@@ -5,11 +5,11 @@ class ImageProcessJob < ApplicationJob
   limits_concurrency to: 1, key: ->(image_id) { image_id }, duration: 5.minutes
 
   class UnprocessableImageError < StandardError; end # custom error class for when the image is not processable
-  
+
   # Don't retry when the image or file is missing — it will never succeed.
   discard_on UnprocessableImageError # discard the job if the image is not processable
   # Simulate a long-running job (e.g. large image, complex processing). In production, this would be the actual processing time.
-  sleep 8 # simulate a long-running job 
+  sleep 8 # simulate a long-running job
   # If the job fails (e.g. ImageMagick error, bad file), retry up to 3 times with 5 seconds between.
   retry_on StandardError, wait: 5.seconds, attempts: 3
 
