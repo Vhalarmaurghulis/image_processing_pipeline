@@ -1,19 +1,19 @@
 class ImagesController < ApplicationController
   def index
-    @images = Image.order(created_at: :desc) #
+    @images = Image.order(created_at: :desc)
   end
 
   def show
-    @image = Image.find(params[:id]) # find the image by id from the params and assign it to @image for the view
+    @image = Image.find(params[:id])
   end
 
   def new
-    @image = Image.new # create a new image record for the form
+    @image = Image.new
   end
 
   def create
-    @image = Image.new # create a new image record
-    @image.file.attach(image_params[:file]) # attach the file to the image record
+    @image = Image.new
+    @image.file.attach(image_params[:file])
 
     if @image.save
       ImageProcessJob.set(wait: 10.second).perform_later(@image.id)
@@ -23,7 +23,6 @@ class ImagesController < ApplicationController
     end
   end
 
-  # Enqueue thumbnail job for every image that has a file but no thumbnail yet.
   def process_missing
     count = 0
     Image.find_each do |image|
@@ -37,7 +36,7 @@ class ImagesController < ApplicationController
 
   private
 
-  def image_params # strong parameters to allow only the file attribute
-    params.require(:image).permit(:file) # permit the file attribute for mass assignment
+  def image_params
+    params.require(:image).permit(:file)
   end
 end
